@@ -1,0 +1,16 @@
+<div class="container">
+    <label for="gradeSelect">Seleccione el grade:</label>
+    <select id="gradeSelect" [(ngModel)]="grade">
+        <option value="A">Administrador</option>
+        <option value="B">Editor</option>
+        <option value="C">Lector</option>
+    </select>
+</div>
+
+<div  [ngSwitch]="grade">
+    <p *ngSwitchCase="'A'"> Tienes acceso a todas las funciones.</p>
+    <p *ngSwitchCase="'B'">Puedes editar contenido</p>    
+    <p *ngSwitchCase="'C'">Solo puedes ver contenido.</p>
+    <p *ngSwitchDefault>Seleccione una calificación válida.</p>
+</div>
+   

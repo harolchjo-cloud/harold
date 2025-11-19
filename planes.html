@@ -1,0 +1,16 @@
+<div class="container">
+    <label for="gradeSelect">Seleccione el grade:</label>
+    <select id="gradeSelect" [(ngModel)]="grade">
+        <option value="A">plan basico</option>
+        <option value="B">plan estandar</option>
+        <option value="C">plan premiun</option>
+    </select>
+</div>
+
+<div  [ngSwitch]="grade">
+    <p *ngSwitchCase="'A'"> Acceso limitado a contenido. precio $2000</p>
+    <p *ngSwitchCase="'B'"> Acceso completo a todo el contenido. precio $4000</p>    
+    <p *ngSwitchCase="'C'">Acceso completo más contenido exclusivo. precio $4000</p>
+    <p *ngSwitchDefault>Seleccione una calificación válida.</p>
+</div>
+   
